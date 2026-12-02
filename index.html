@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#191C20">
+<title>Summit Roofing | Roof Replacement & Repair in Philadelphia</title>
+<meta name="description" content="Sample website design for a Philadelphia roofing company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;line-height:1.6;font-size:1.0625rem}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus,#2b7fff);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* sample badge */
+.demo{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:10px;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.demo a{color:#fff;font-weight:700;text-decoration:none}
+.demo button{background:#333;border:0;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;line-height:1}
+.tag-sample{display:inline-block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;padding:5px 9px;border:1px dashed currentColor;opacity:.75;border-radius:4px;vertical-align:middle}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;max-width:min(94vw,1100px);background:#111;color:#fff}
+dialog.lb::backdrop{background:rgba(0,0,0,.86)}
+dialog.lb img{max-height:80vh;max-width:100%;width:auto;margin:0 auto}
+dialog.lb p{margin:0;padding:12px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;font:500 15px system-ui,sans-serif}
+dialog.lb .nb{display:flex;gap:8px}
+dialog.lb button{background:#fff;color:#111;border:0;padding:8px 14px;cursor:pointer;font-weight:700}
+
+/* request form base */
+form.req{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.req .full{grid-column:1/-1}
+form.req label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+form.req input,form.req select,form.req textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #c4c4c4;background:#fff;color:#111;border-radius:var(--r,0)}
+form.req textarea{min-height:110px;resize:vertical}
+form.req .note{font-size:.88rem;opacity:.75;margin:0}
+form.req .ok{grid-column:1/-1;display:none;flex-direction:column;gap:8px}
+form.req .ok b{font-size:1.8rem;line-height:1.1}
+form.req.sent > :not(.ok){display:none}
+form.req.sent .ok{display:flex}
+@media (max-width:560px){form.req{grid-template-columns:1fr}}
+
+:root{--slate:#23272C;--deep:#191C20;--cu:#D9622B;--sky:#DCE6EE;--paper:#F3F1EC;--ink:#1D2125;--mut:#6A7078;--line:#DAD7D0;--focus:#D9622B;--r:4px}
+body{background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:1.08rem}
+.c{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:4px;text-decoration:none;font-weight:700;border:2px solid var(--cu);cursor:pointer;background:none;color:inherit}
+.btn.primary{background:var(--cu);color:#fff}
+.btn.primary:hover{background:#c4541f}
+.btn.w{border-color:#fff;color:#fff}
+.btn.w:hover{background:#fff;color:var(--ink)}
+header{position:sticky;top:0;z-index:40;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:1.7rem;line-height:1}
+.logo svg{width:38px;height:26px}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;color:#c9ccd1;font-weight:600}
+nav a:hover{color:#fff}
+header .btn{padding:10px 18px}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+
+.hero{position:relative;color:#fff;min-height:min(90vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
+.hero .ph{position:absolute;inset:0;background:center 30%/cover no-repeat}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,28,32,.96) 8%,rgba(25,28,32,.55) 50%,rgba(25,28,32,.25))}
+.rain{position:absolute;inset:-20% 0 0;background-image:repeating-linear-gradient(105deg,transparent 0 22px,rgba(255,255,255,.13) 22px 23px,transparent 23px 61px),repeating-linear-gradient(103deg,transparent 0 37px,rgba(255,255,255,.08) 37px 38px,transparent 38px 89px);animation:rain .9s linear infinite;pointer-events:none;transition:opacity 1.5s}
+.rain.stop{opacity:0}
+@keyframes rain{to{transform:translateY(20%)}}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(48px,7vw,88px);padding-top:120px}
+.hero h1{font-size:clamp(3.6rem,10vw,9rem);line-height:.82;margin:0 0 22px}
+.hero h1 span{color:var(--cu)}
+.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.hero .lede{font-size:1.2rem;color:#d6d9dd;margin:0 0 26px;max-width:30em}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badges div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:14px 16px;border-radius:4px}
+.badges b{display:block;font-size:1.6rem;line-height:1;color:#fff}
+.badges span{font-size:.9rem;color:#c9ccd1}
+.badges .st{color:#FFC94A}
+@media(max-width:900px){.hero .row{grid-template-columns:1fr}}
+
+section.band{padding:clamp(70px,9vw,120px) 0}
+h2{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.9;margin:0 0 14px}
+.sub{color:var(--mut);margin:0;max-width:36em}
+
+.anat{background:var(--deep);color:#fff;overflow:hidden}
+.anat .sub{color:#aeb3ba}
+.anat .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:20px}
+.stage{height:clamp(380px,46vw,540px);perspective:1400px;display:flex;align-items:center;justify-content:center}
+.stack{position:relative;width:min(340px,70vw);height:min(240px,50vw);transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-36deg)}
+.ly{position:absolute;inset:0;transform:translateZ(calc(var(--i) * 6px));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.open .ly{transform:translateZ(calc(var(--i) * 58px))}
+.stack.focus .ly{opacity:.25}
+.stack.focus .ly.on{opacity:1;filter:drop-shadow(0 0 18px rgba(217,98,43,.8))}
+.ly.shingle{background:repeating-linear-gradient(0deg,#3a3f46 0 18px,#2b2f35 18px 21px),#333}
+.ly.shingle::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(0,0,0,.35) 30px 32px);mask:repeating-linear-gradient(0deg,#000 0 21px,transparent 21px 42px)}
+.ly.under{background:repeating-linear-gradient(0deg,#e8e6e1 0 38px,#9aa3ad 38px 40px)}
+.ly.ice{background:linear-gradient(90deg,#1e2b3b 0 22%,#cfd5dc 22% 78%,#1e2b3b 78%)}
+.ly.deck{background:linear-gradient(90deg,transparent 49.6%,#8a6a3e 49.6% 50.4%,transparent 50.4%),linear-gradient(0deg,transparent 49.4%,#8a6a3e 49.4% 50.6%,transparent 50.6%),repeating-linear-gradient(90deg,#d5b07a 0 7px,#c9a26a 7px 13px)}
+.ly.raft{background:repeating-linear-gradient(90deg,transparent 0 40px,#a57a44 40px 52px);box-shadow:none}
+.layers{list-style:none;margin:0;padding:0}
+.layers button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px 1fr;gap:4px 14px;width:100%;padding:16px 0;border-top:1px solid #343940;cursor:pointer}
+.layers button:focus-visible{outline:2px solid var(--cu);outline-offset:4px}
+.layers .n{grid-row:span 2;font-family:"Saira Condensed";font-weight:800;font-size:1.6rem;color:#5b616a;line-height:1}
+.layers b{font-size:1.15rem}
+.layers p{grid-column:2;margin:0;color:#aeb3ba;max-height:0;overflow:hidden;transition:max-height .35s}
+.layers li.on .n{color:var(--cu)}
+.layers li.on p{max-height:90px}
+.toggle{margin-top:18px}
+@media(max-width:900px){.anat .grid{grid-template-columns:1fr}}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.svc a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;color:#fff;text-decoration:none;border-radius:4px;background:var(--slate)}
+.svc .im{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .7s}
+.svc a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,28,32,.9),transparent 60%)}
+.svc a:hover .im{transform:scale(1.06)}
+.svc .t{position:absolute;z-index:1;left:22px;right:22px;bottom:18px}
+.svc h3{font-size:2rem;margin:0;line-height:1}
+.svc p{margin:4px 0 0;color:#d6d9dd}
+.svc a::before{content:"";position:absolute;z-index:1;left:0;top:0;height:5px;width:0;background:var(--cu);transition:width .4s}
+.svc a:hover::before{width:100%}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+
+.storm{background:var(--cu);color:#fff}
+.storm .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.storm ul{list-style:none;margin:0;padding:0;columns:2;gap:24px}
+.storm li{padding:6px 0;break-inside:avoid}
+.storm li::before{content:"\2713";font-weight:800;margin-right:8px}
+.storm .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media(max-width:860px){.storm .grid{grid-template-columns:1fr}.storm ul{columns:1}}
+
+.warr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);margin-top:40px}
+.warr div{padding:30px;border-left:2px solid var(--ink)}
+.warr div:first-child{border-left:0}
+.warr b{display:block;font-size:3.2rem;line-height:.9;color:var(--cu)}
+.warr span{font-weight:600}
+@media(max-width:800px){.warr{grid-template-columns:1fr}.warr div{border-left:0;border-top:2px solid var(--ink)}.warr div:first-child{border-top:0}}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:10px;margin-top:40px}
+.g{position:relative;border:0;padding:0;overflow:hidden;cursor:zoom-in;border-radius:4px;background:#ccc}
+.g .im{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .7s}
+.g:hover .im{transform:scale(1.06)}
+.g .cap{position:absolute;left:0;bottom:0;background:var(--cu);color:#fff;font-size:.85rem;font-weight:700;padding:6px 12px}
+.g.w{grid-column:span 2}.g.t{grid-row:span 2}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}}
+
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.rv{margin:0;background:#fff;border-top:5px solid var(--cu);padding:28px;display:flex;flex-direction:column;gap:14px}
+.rv .st{color:#E8A33A;letter-spacing:2px}
+.rv blockquote{margin:0;font-size:1.08rem}
+.rv figcaption{margin-top:auto;display:flex;flex-direction:column;font-size:.92rem;color:var(--mut)}
+.rv figcaption b{color:var(--ink)}
+@media(max-width:900px){.rvs{grid-template-columns:1fr}}
+
+.contact{background:var(--slate);color:#fff}
+.contact .sub{color:#c1c5cb}
+.contact .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
+.contact dl{margin:26px 0 0}.contact dt{color:#9aa0a8;font-size:.88rem;margin-top:16px}.contact dd{margin:2px 0 0;font-weight:700;font-size:1.15rem}.contact dd a{text-decoration:none}
+form.req{background:#fff;color:var(--ink);padding:clamp(22px,3vw,36px);border-radius:4px;border-top:6px solid var(--cu)}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#9aa0a8;padding:40px 0 80px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo c" href="#"><svg viewBox="0 0 38 26" aria-hidden="true"><path d="M1 24 15 6l7 9 5-6 10 15z" fill="#D9622B"/><path d="M15 6l3.5 4.5L15 15l-3.5-4.5z" fill="#fff" opacity=".9"/></svg>Summit Roofing</a>
+  <nav aria-label="Main"><a href="#inside">Inside a roof</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Free inspection</a></nav>
+  <a class="btn primary" href="tel:+12155550188">215-555-0188</a>
+</div></header>
+<main>
+<section class="hero">
+  <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?w=2400&q=80&auto=format&fit=crop')" role="img" aria-label="Roofing crew installing new shingles"></div>
+  <div class="shade"></div><div class="rain" id="rain" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="c">Built to take<br><span>the weather.</span></h1>
+    <div class="row">
+      <div><p class="lede">Roof replacement, repairs and flat roofs for Philadelphia homes. Most roofs done in one day, backed by a 25-year manufacturer warranty.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="#contact">Get a free inspection</a><a class="btn w" href="tel:+12155550188">Call 215-555-0188</a></div></div>
+      <div class="badges">
+        <div><b class="c"><span class="st">&#9733;</span> 4.9</b><span>310 Google reviews</span></div>
+        <div><b class="c">25-year</b><span>manufacturer warranty</span></div>
+        <div><b class="c">1 day</b><span>most replacements</span></div>
+        <div><b class="c">Licensed</b><span>&amp; insured, PA HIC #PA000000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band anat" id="inside"><div class="wrap">
+  <h2 class="c">What's inside a roof that lasts</h2>
+  <p class="sub">Most leaks come from layers you never see. Tap a layer to see what we install, and why.</p>
+  <div class="grid">
+    <div class="stage"><div class="stack" id="stack"><div class="ly shingle" style="--i:4" data-i="0"></div><div class="ly under" style="--i:3" data-i="1"></div><div class="ly ice" style="--i:2" data-i="2"></div><div class="ly deck" style="--i:1" data-i="3"></div><div class="ly raft" style="--i:0" data-i="4"></div></div></div>
+    <div><ol class="layers" id="layers"><li class=on><button type="button" data-i="0"><span class="n">01</span><b>Architectural shingles</b><p>Thick, dimensional shingles rated for 130 mph winds. The part you see, and the first line of defense.</p></button></li><li><button type="button" data-i="1"><span class="n">02</span><b>Synthetic underlayment</b><p>A tough, water-resistant sheet over the whole deck. Backup protection if a shingle ever lifts.</p></button></li><li><button type="button" data-i="2"><span class="n">03</span><b>Ice & water shield</b><p>A sticky waterproof membrane at the edges, valleys and around chimneys, where leaks usually start.</p></button></li><li><button type="button" data-i="3"><span class="n">04</span><b>Plywood decking</b><p>Solid sheathing we inspect and replace where it's soft, so the new roof sits on a sound base.</p></button></li><li><button type="button" data-i="4"><span class="n">05</span><b>Rafters & ventilation</b><p>The structure, plus balanced intake and ridge vents so the attic breathes and the roof lasts longer.</p></button></li></ol><button type="button" class="btn primary toggle" id="tgl">Stack the layers</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2 class="c">Roofing, done right</h2>
+  <p class="sub">Every job starts with a free inspection and a written estimate with photos.</p>
+  <div class="svc"><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Roof replacement</h3><p>Full tear-off and new roof, usually in one day.</p></span></a><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1633759593085-1eaeb724fc88?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Leak repair</h3><p>We find the source, not just the stain.</p></span></a><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1635424825057-7fb6dcd651ef?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Flat roofs</h3><p>Rubber and coated flat roofs for rowhomes.</p></span></a><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1632759145351-1d592919f522?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Gutters</h3><p>Seamless gutters and downspouts.</p></span></a><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1786295866839-d17f879c65cd?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Storm damage</h3><p>Fast tarping and insurance claim help.</p></span></a><a href="#contact"><span class="im" style="background-image:url('https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?w=1000&q=80&auto=format&fit=crop')"></span><span class="t"><h3 class="c">Inspections</h3><p>Honest reports with photos, free.</p></span></a></div>
+</div></section>
+
+<section class="band storm"><div class="wrap grid">
+  <div><h2 class="c">Storm damage?</h2><p style="margin:0 0 20px;font-size:1.15rem">We'll tarp it fast, document everything with photos, and work with your insurance company for you.</p>
+    <a class="btn" href="tel:+12155550188">Call 215-555-0188 now</a></div>
+  <ul><li>Missing or lifted shingles</li><li>Water stains on ceilings</li><li>Granules in gutters</li><li>Dented vents or flashing</li><li>Leaks around chimneys</li><li>Sagging spots</li></ul>
+</div></section>
+
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <h2 class="c">Protected for decades</h2>
+  <div class="warr"><div><b class="c">25 yrs</b><span>Manufacturer warranty on materials</span></div><div><b class="c">10 yrs</b><span>Workmanship warranty from us</span></div><div><b class="c">0%</b><span>Financing available for qualified buyers</span></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="c">Recent roofs</h2><p class="sub">Tap a photo to see it full size.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="reviews" style="padding-top:0"><div class="wrap">
+  <h2 class="c">4.9 stars from 310 homeowners</h2><span class="tag-sample">Sample reviews</span>
+  <div class="rvs"><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Another company told us we needed a whole new roof. Summit found one bad flashing, fixed it for a fraction of the cost, and sent photos.&rdquo;</blockquote><figcaption><b>Steve H.</b><span>Leak repair, Mayfair</span></figcaption></figure><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Tear-off to clean-up in one day. They magnet-swept the yard twice and we didn't find a single nail.&rdquo;</blockquote><figcaption><b>Nicole F.</b><span>Roof replacement, Glenside</span></figcaption></figure><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They handled the insurance adjuster after the storm. I barely had to make a phone call.&rdquo;</blockquote><figcaption><b>Andre W.</b><span>Storm damage, Bridesburg</span></figcaption></figure></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap grid">
+  <div><h2 class="c">Free roof inspection</h2><p class="sub">We'll get up there, take photos and give you an honest answer. No pressure.</p>
+    <dl><dt>Phone</dt><dd><a href="tel:+12155550188">215-555-0188</a></dd><dt>Hours</dt><dd>Mon to Sat, 7 am to 6 pm</dd><dt>License</dt><dd>PA HIC #PA000000</dd></dl></div>
+  <form class="req" id="form" novalidate>
+  <label>Name<input name="name" autocomplete="name" required></label>
+  <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+  <label class="full">Email<input name="email" type="email" autocomplete="email"></label>
+  <label class="full">What do you need?<select name="service"><option>Roof replacement</option><option>Leak repair</option><option>Flat roofs</option><option>Gutters</option><option>Storm damage</option><option>Inspections</option><option>Something else</option></select></label>
+  <label class="full">Details<textarea name="message" placeholder="Address or neighborhood, what you're seeing, roof age if you know it"></textarea></label>
+  <button class="btn primary full" type="submit">Book my free inspection</button>
+  <p class="note full">Prefer to talk? Call 215-555-0188.</p>
+  <div class="ok" role="status"><b>Request sent</b><span>Thanks! We'll be in touch soon.</span><small>(Preview: this form gets connected to the owner's email at launch.)</small></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Summit Roofing &middot; Philadelphia, PA</span><span>Licensed &amp; insured &middot; PA HIC #PA000000</span></div></footer>
+
+<aside class="demo" id="demo"><span>Sample website design by <b>Eli</b> &middot; <a href="tel:+19089102733">908-910-2733</a></span><button type="button" aria-label="Hide this note" id="demo-x">&times;</button></aside>
+<dialog class="lb" id="lb"><img id="lbimg" alt=""><p><span id="lbcap"></span><span class="nb"><button type="button" id="lbp" aria-label="Previous photo">&lsaquo; Prev</button><button type="button" id="lbn" aria-label="Next photo">Next &rsaquo;</button><button type="button" id="lbx">Close</button></span></p></dialog>
+<script>
+function U(id,w){return "https://images.unsplash.com/photo-"+id+"?w="+(w||1600)+"&q=80&auto=format&fit=crop"}
+document.getElementById("demo-x").onclick=function(){document.getElementById("demo").remove()};
+function gallery(boxId,items,cls){
+  var box=document.getElementById(boxId),lb=document.getElementById("lb"),cur=0;
+  function open(n){cur=(n+items.length)%items.length;var it=items[cur],im=document.getElementById("lbimg");im.src=U(it[0],2000);im.alt=it[1];document.getElementById("lbcap").textContent=it[1]+"  ("+(cur+1)+" of "+items.length+")";if(!lb.open)lb.showModal()}
+  items.forEach(function(it,n){var b=document.createElement("button");b.type="button";b.className=(cls||"g")+" "+(it[2]||"");b.setAttribute("aria-label","View larger: "+it[1]);
+    b.innerHTML='<span class="im" style="background-image:url(\''+U(it[0],1000)+'\')"></span><span class="cap"></span>';b.querySelector(".cap").textContent=it[1];
+    b.onclick=function(){open(n)};box.appendChild(b)});
+  document.getElementById("lbx").onclick=function(){lb.close()};
+  document.getElementById("lbp").onclick=function(){open(cur-1)};
+  document.getElementById("lbn").onclick=function(){open(cur+1)};
+  lb.onclick=function(e){if(e.target===lb)lb.close()};
+  lb.onkeydown=function(e){if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)};
+}
+function reqForm(id,phone){
+  var f=document.getElementById(id);if(!f)return;
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var note=f.querySelector(".note");
+    if(!f.name.value.trim()||!f.phone.value.trim()){(f.name.value.trim()?f.phone:f.name).focus();note.textContent="Add your name and phone number so we can reach you.";return}
+    f.classList.add("sent")});
+}
+
+setTimeout(function(){document.getElementById("rain").classList.add("stop")},6000);
+var stack=document.getElementById("stack"),lis=[].slice.call(document.querySelectorAll("#layers li")),lys=[].slice.call(stack.querySelectorAll(".ly")),tgl=document.getElementById("tgl");
+function focusL(i){lis.forEach(function(l,j){l.classList.toggle("on",j===i)});lys.forEach(function(l){l.classList.toggle("on",+l.dataset.i===i)});stack.classList.add("focus")}
+lis.forEach(function(l,i){var b=l.querySelector("button");b.addEventListener("mouseenter",function(){focusL(i)});b.addEventListener("focus",function(){focusL(i)});b.addEventListener("click",function(){focusL(i);stack.parentNode.classList.add("open");tgl.textContent="Stack the layers"})});
+document.getElementById("layers").addEventListener("mouseleave",function(){stack.classList.remove("focus")});
+tgl.onclick=function(){var o=stack.parentNode.classList.toggle("open");tgl.textContent=o?"Stack the layers":"Peel back the layers"};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){stack.parentNode.classList.add("open");io.disconnect()}})},{threshold:.45});
+stack.parentNode.classList.remove("open");tgl.textContent="Peel back the layers";io.observe(stack);
+gallery("gal",[["1635424709845-3a85ad5e1f5e", "Full replacement", "w"], ["1633759593085-1eaeb724fc88", "Leak repair", "t"], ["1786295866839-d17f879c65cd", "Finished shingle roof", ""], ["1635424824849-1b09bdcc55b1", "Shingle install", ""], ["1635424825057-7fb6dcd651ef", "Crew on site", "w"], ["1632759145351-1d592919f522", "Roof and gutter work", ""], ["1786295866836-2949bbd847cd", "Completed roof", ""], ["1635424710928-0544e8512eae", "Tear-off day", "w"]]);
+reqForm("form");
+</script>
+</body>
+</html>
